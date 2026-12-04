@@ -136,3 +136,8 @@ table.list tr.empty td { color: var(--text-3); white-space: normal; padding: 18p
   .paper::before, .paper::after, .draft-stamp { display: none; }
   @page { size: 80mm auto; margin: 4mm; }
 }
+
+/* example chips are added by receipts.js: keep their space ready so the form does not jump while loading */
+.examples:empty { min-height: 99px; }
+@media (max-width: 480px) { .examples:empty { min-height: 114px; } }
+@media (max-width: 400px) { .examples:empty { min-height: 144px; } }
