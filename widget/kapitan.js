@@ -57,7 +57,7 @@
       '<span class="orb"><span class="orb-core"></span></span>' +
       '<span class="launch-label">Ask Kapitan</span>' +
     '</button>' +
-    '<section class="panel" role="dialog" aria-label="Kapitan chat" aria-hidden="true">' +
+    '<section class="panel" role="dialog" aria-label="Kapitan chat" aria-hidden="true" inert>' +
       '<header>' +
         '<span class="orb sm"><span class="orb-core"></span></span>' +
         '<div class="title"><strong>Kapitan</strong><span class="status"><i></i><em>Online · instant answers</em></span></div>' +
@@ -97,18 +97,20 @@
 
   // ---------- open / close ----------
   function open() {
+    panel.inert = false;                 // closed panel is inert so Tab skips its hidden buttons
+    panel.removeAttribute('aria-hidden');
     panel.classList.add('open');
     launcher.classList.add('hidden');
-    panel.setAttribute('aria-hidden', 'false');
     launcher.setAttribute('aria-expanded', 'true');
     setTimeout(function () { input.focus(); }, 180);
   }
   function close() {
     panel.classList.remove('open', 'expanded');
     launcher.classList.remove('hidden');
-    panel.setAttribute('aria-hidden', 'true');
     launcher.setAttribute('aria-expanded', 'false');
     launcher.focus();
+    panel.setAttribute('aria-hidden', 'true');
+    panel.inert = true;                  // out of the Tab order while closed
   }
   launcher.addEventListener('click', open);
   var autoOpen = script.getAttribute('data-open');
